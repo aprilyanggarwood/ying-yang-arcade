@@ -7,17 +7,17 @@ export const actions = {
     const username = data.get('username');
     const password = data.get('password');
 
-    // call the API's register endpoint
+    // call the API's login endpoint
     const res = await fetch(`${API_URL}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, password }),
     });
 
-    // if the API rejected it (e.g. 409 username taken), show the error
+    // if the API rejected it (e.g. invalid credentials), show the error
     if (!res.ok) {
       const body = await res.json().catch(() => ({}));
-      return fail(res.status, { error: body.message ?? 'Registration failed' });
+      return fail(res.status, { error: body.message ?? 'Login failed' });
     }
 
     // the API set a session cookie in its response — forward it to the browser
