@@ -10,6 +10,7 @@ export const live = $state({
   game: null,
   online: [],
   turnSecondsLeft: null,
+  receivedAt: null,
   error: null,             // last error code from the server, or why we stopped
 });
 
@@ -49,6 +50,7 @@ function open() {
     const msg = JSON.parse(event.data);
     if (msg.type === 'game') {
       live.game = msg.game;
+      live.receivedAt = Date.now();  
       live.online = msg.online;
       live.turnSecondsLeft = msg.turnSecondsLeft;
       live.status = 'open';
@@ -88,6 +90,7 @@ export function disconnect() {
   live.game = null;
   live.online = [];
   live.turnSecondsLeft = null;
+  live.receivedAt = null;
   live.error = null;
 }
 
