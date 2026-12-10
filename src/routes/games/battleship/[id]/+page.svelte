@@ -88,8 +88,8 @@
     </div>
     </section>
     </div>
-
-  <p><a href="/games">← Back to lobby</a></p>
+    
+  <p><a href="/games/battleship">← Back to lobby</a></p>
 </main>
 
 <style>

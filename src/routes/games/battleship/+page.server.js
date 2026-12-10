@@ -21,7 +21,7 @@ export const actions = {
       return fail(res.status, { error: 'Could not create game' });
     }
     const game = await res.json();
-    throw redirect(303, `/games/${game._id}`);
+      throw redirect(303, `/games/battleship/${game._id}`);
   },
 
   // join an existing game -> go to its board
@@ -33,6 +33,6 @@ export const actions = {
       const body = await res.json().catch(() => ({}));
       return fail(res.status, { error: body.message ?? 'Could not join game' });
     }
-    throw redirect(303, `/games/${id}`);
+      throw redirect(303, `/games/battleship/${id}`);
   },
 };

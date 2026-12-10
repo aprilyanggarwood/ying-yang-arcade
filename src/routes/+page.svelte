@@ -123,7 +123,7 @@
       </a>
 
       <!-- Battleship is now live: a real link like Crossword and 2048 -->
-      <a class="cabinet" href="/games">
+      <a class="cabinet" href="/games/battleship">
         <span class="tag live">Playable</span>
         <h3>Battleship</h3>
         <p>Turn-based naval guessing, with your opponent's board kept honest by a server.</p>
