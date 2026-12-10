@@ -84,14 +84,14 @@
     <p class="banner" role="status">Connection lost. Reconnecting…</p>
   {/if}
 
-  <p class="status" aria-live="polite">{statusText}</p>
+  <p class="status" class:mine={myTurn} aria-live="polite">{statusText}</p>
   {#if errorText}<p class="error" role="alert">{errorText}</p>{/if}
 
   <section aria-labelledby="players-h">
     <h2 id="players-h">Players</h2>
     <ul class="players">
       {#each game.players as p (p.userId)}
-        <li class:turn={p.username === game.turn}>
+        <li class:turn={p.username === game.turn} class:offline={!live.online.includes(p.username)}>
           <strong>{p.username}{p.username === user?.username ? ' (you)' : ''}</strong>
           <span>{live.online.includes(p.username) ? 'online' : 'offline'}</span>
           {#if game.status !== 'waiting'}
@@ -109,12 +109,12 @@
     {#if !seatedHere}
       {#if form?.error}<p class="error" role="alert">{form.error}</p>{/if}
       <form method="POST" action="?/join">
-        <button type="submit">Join this game</button>
+        <button class="btn" type="submit">Join this game</button>
       </form>
     {:else}
-      <p>Invite players with this link: <code>{page.url.href}</code></p>
+      <p class="invite">Invite players with this link: <code>{page.url.href}</code></p>
       {#if isCreator}
-        <button onclick={() => send({ type: 'start' })}>Start game</button>
+        <button class="btn" onclick={() => send({ type: 'start' })}>Start game</button>
       {:else}
         <p>Waiting for the creator to start the game.</p>
       {/if}
@@ -132,20 +132,20 @@
     <section aria-labelledby="bid-h">
       <h2 id="bid-h">Current bid</h2>
       {#if game.currentBid}
-        <p>{game.currentBid.username} says at least {game.currentBid.quantity} × {game.currentBid.face}s.</p>
+        <p class="current-bid">{game.currentBid.username} says at least {game.currentBid.quantity} × {game.currentBid.face}s.</p>
       {:else}
         <p>No bid yet this round.</p>
       {/if}
 
       <form class="bid" onsubmit={bid}>
-        <label>Quantity <input type="number" min="1" bind:value={quantity} disabled={!myTurn} /></label>
+        <label>Quantity <input class="field" type="number" min="1" bind:value={quantity} disabled={!myTurn} /></label>
         <label>Face
-          <select bind:value={face} disabled={!myTurn}>
+          <select class="field" bind:value={face} disabled={!myTurn}>
             {#each [2, 3, 4, 5, 6] as f (f)}<option value={f}>{f}</option>{/each}
           </select>
         </label>
-        <button type="submit" disabled={!myTurn || !legalBid}>Bid</button>
-        <button type="button" onclick={challenge} disabled={!myTurn || !game.currentBid}>Challenge</button>
+        <button class="btn" type="submit" disabled={!myTurn || !legalBid}>Bid</button>
+        <button class="btn secondary" type="button" onclick={challenge} disabled={!myTurn || !game.currentBid}>Challenge</button>
       </form>
       <p>{totalDice} dice on the table.</p>
       {#if myTurn && !legalBid}<p class="hint">Raise the quantity, or keep it and pick a higher face.</p>{/if}
@@ -186,15 +186,76 @@
 </main>
 
 <style>
-  .banner { background: #fff3cd; padding: var(--sp-1); }
-  .error { color: #b00020; }
-  .players { list-style: none; padding: 0; }
-  .players li { display: flex; flex-wrap: wrap; gap: var(--sp-2); padding: var(--sp-1); }
-  .players li.turn { outline: 2px solid currentColor; }
-  .dice { font-size: 2.5rem; letter-spacing: 0.25rem; }
-  .bid { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2); }
+  h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 var(--sp-1); }
+  h2 { font-size: 1.35rem; margin: 0 0 var(--sp-1); }
   section { margin-top: var(--sp-3); }
 
+  /* status line: "your turn" changes text, color, and weight */
+  .status {
+    font-size: 1.25rem;
+    padding: var(--sp-1) var(--sp-2);
+    background: var(--cream);
+    border-left: 6px solid var(--olive);
+    border-radius: var(--radius);
+  }
+  .status.mine {
+    background: var(--plaque);
+    color: var(--gold);
+    border-left-color: var(--gold);
+    font-weight: 700;
+  }
+  .banner {
+    background: #fff3cd;
+    border: 2px dashed var(--ink);
+    padding: var(--sp-1) var(--sp-2);
+    border-radius: var(--radius);
+  }
+  .error { color: #b00020; font-weight: 700; }
+  .hint { color: var(--ink-soft); }
+
+  /* seats: two per row on a phone, more on wider screens */
+  .players {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: var(--sp-1);
+  }
+  .players li {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-1) var(--sp-2);
+    background: var(--cream);
+    border: 2px solid var(--olive);
+    border-radius: var(--radius);
+  }
+  .players li.turn { border: 4px solid var(--gold); box-shadow: 0 0 0 2px var(--plaque); }
+  .players li.offline { border-style: dashed; color: var(--ink-soft); }
+
+  /* the long invite URL must wrap at 320px instead of widening the page */
+  .invite code { overflow-wrap: anywhere; }
+
+  /* your hand: a dark dice tray */
+  .dice {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 0;
+    padding: var(--sp-1) var(--sp-2);
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+    line-height: 1;
+    background: var(--plaque);
+    color: var(--cream);
+    border-radius: var(--radius);
+  }
+
+  .current-bid { font-size: 1.2rem; }
+  .bid { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2); margin-top: var(--sp-1); }
+  .bid label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 700; }
+  .bid input { width: 6ch; }
+
+  /* the reveal */
   .hands { list-style: none; padding: 0; display: grid; gap: var(--sp-2); }
   .hands li {
     display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2);
@@ -211,9 +272,6 @@
     border: 3px solid transparent;
     border-radius: 8px;
   }
-  .die.counts {
-    background: var(--gold);
-    border-color: var(--ink);
-  }
+  .die.counts { background: var(--gold); border-color: var(--ink); }
   .hand-count { font-size: 1.25rem; font-weight: 700; }
 </style>

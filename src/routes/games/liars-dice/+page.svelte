@@ -32,7 +32,7 @@
   {#if form?.error}<p class="error" role="alert">{form.error}</p>{/if}
 
   <form method="POST" action="?/create">
-    <button type="submit">New game</button>
+    <button class="btn" type="submit">New game</button>
   </form>
 
   <section>
@@ -46,7 +46,7 @@
             <span>{names(game)} · {gameLabel(game)}</span>
             <form method="POST" action="?/join">
               <input type="hidden" name="id" value={game._id} />
-              <button type="submit">Join</button>
+              <button class="btn" type="submit">Join</button>
             </form>
           </li>
         {/each}
@@ -75,4 +75,12 @@
   section { margin-top: var(--sp-3); }
   ul { list-style: none; padding: 0; }
   li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-1); }
+
+  li {
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--cream);
+  border: 2px solid var(--olive);
+  border-radius: var(--radius);
+  }
+  li a { color: var(--olive-deep); font-weight: 700; }
 </style>

@@ -78,3 +78,59 @@ button:focus-visible {
   white-space: nowrap;
   border: 0;
 }
+
+
+/* shared buttons and fields: add class="btn" / class="field"
+   (a class, not a global rule, so game-board buttons keep their own look) */
+.btn {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0.5rem 1.25rem;
+  color: var(--white);
+  background: var(--olive);
+  border: 2px solid var(--olive);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.btn:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--plaque);
+  border-color: var(--plaque);
+}
+.btn.secondary {
+  background: var(--cream);
+  color: var(--olive-deep);
+  border-color: var(--olive-deep);
+}
+.btn:disabled {
+  background: var(--cream);
+  color: var(--ink-soft);
+  border: 2px dashed var(--ink-soft);
+  cursor: not-allowed;
+}
+
+.field {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.25rem 0.6rem;
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--olive);
+  border-radius: var(--radius);
+}
+.field:disabled {
+  background: var(--cream);
+  color: var(--ink-soft);
+  border-style: dashed;
+}
+.field:focus-visible {
+  outline: 3px solid var(--olive-deep);
+  outline-offset: 2px;
+}

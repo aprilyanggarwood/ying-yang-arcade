@@ -12,14 +12,17 @@
   <form method="POST">
     <label>
       Username
-      <input name="username" autocomplete="username" required />
+      <input class="field" name="username" autocomplete="username" required />
     </label>
     <label>
       Password
-      <input name="password" type="password" autocomplete="new-password" required />
+      <input class="field" name="password" type="password" autocomplete="new-password" required />
     </label>
-    <button type="submit">Register</button>
+    <button class="btn" type="submit">Register</button>
   </form>
+
+  <p>or</p>
+  <a class="btn secondary" href="/auth/github" data-sveltekit-reload>Continue with GitHub</a>
 
   <p>Already have an account? <a href="/login">Log in</a></p>
 </main>

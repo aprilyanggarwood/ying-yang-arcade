@@ -8,16 +8,16 @@
 
   <form method="POST">
     <label>Username
-      <input name="username" autocomplete="username" required />
+      <input class="field" name="username" autocomplete="username" required />
     </label>
     <label>Password
-      <input name="password" type="password" autocomplete="current-password" required />
+      <input class="field" name="password" type="password" autocomplete="current-password" required />
     </label>
-    <button type="submit">Log in</button>
+    <button class="btn" type="submit">Log in</button>
   </form>
 
   <p>or</p>
-  <a class="button" href="/auth/github" data-sveltekit-reload>Log in with GitHub</a>
+  <a class="btn secondary" href="/auth/github" data-sveltekit-reload>Continue with GitHub</a>
 
   <p>No account? <a href="/register">Register</a></p>
 </main>

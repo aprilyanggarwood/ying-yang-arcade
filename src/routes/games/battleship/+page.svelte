@@ -33,7 +33,7 @@
   {#if form?.error}<p class="error">{form.error}</p>{/if}
 
   <form method="POST" action="?/create">
-    <button type="submit">New game</button>
+    <button class="btn" type="submit">New game</button>
   </form>
 
   <section>
@@ -47,7 +47,7 @@
                 Open game {i + 1}
                 <form method="POST" action="?/join">
                 <input type="hidden" name="id" value={game._id} />
-                <button type="submit">Join</button>
+                <button class="btn" type="submit">Join</button>
                 </form>
             </li>
         {/each}
