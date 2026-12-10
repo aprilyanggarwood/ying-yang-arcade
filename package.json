@@ -26,6 +26,6 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@april-cs-npm/arcade-core": "^1.2.0"
+		"@april-cs-npm/arcade-core": "^1.3.0"
 	}
 }

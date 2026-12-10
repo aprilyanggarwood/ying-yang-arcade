@@ -2,12 +2,19 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { live, connect, disconnect, send } from '$lib/socket.svelte.js';
+  import { isHigherBid } from '@april-cs-npm/arcade-core';
 
   let { data, form } = $props();
   let user = $derived(page.data.user);
 
   // a clock that ticks every second, for the skip countdown
   let now = $state(Date.now());
+
+    // the same rule the server uses, so the button only enables for a legal raise
+  let legalBid = $derived(isHigherBid({ quantity, face }, game.currentBid));
+
+  // every die still in play, for judging how bold a bid is
+  let totalDice = $derived(game.players.reduce((sum, p) => sum + p.diceCount, 0));
 
   onMount(() => {
     if (seatedHere) connect(page.params.id);
@@ -135,9 +142,11 @@
             {#each [2, 3, 4, 5, 6] as f (f)}<option value={f}>{f}</option>{/each}
           </select>
         </label>
-        <button type="submit" disabled={!myTurn}>Bid</button>
+        <button type="submit" disabled={!myTurn || !legalBid}>Bid</button>
         <button type="button" onclick={challenge} disabled={!myTurn || !game.currentBid}>Challenge</button>
       </form>
+      <p>{totalDice} dice on the table.</p>
+      {#if myTurn && !legalBid}<p class="hint">Raise the quantity, or keep it and pick a higher face.</p>{/if}
     </section>
   {/if}
 
