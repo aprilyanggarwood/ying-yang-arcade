@@ -3,14 +3,14 @@
   import { page } from '$app/state';
   import { live, connect, disconnect, send } from '$lib/socket.svelte.js';
 
-  let { data } = $props();
+  let { data, form } = $props();
   let user = $derived(page.data.user);
 
   // a clock that ticks every second, for the skip countdown
   let now = $state(Date.now());
 
   onMount(() => {
-    connect(page.params.id);
+    if (seatedHere) connect(page.params.id);
     const tick = setInterval(() => (now = Date.now()), 1000);
     return () => {
       clearInterval(tick);
@@ -20,6 +20,7 @@
 
   // the live game once connected; the server-loaded copy until then
   let game = $derived(live.game ?? data.game);
+  let seatedHere = $derived(game.players.some((p) => String(p.userId) === String(user?._id)));
 
   let myTurn = $derived(game.turn === user?.username);
   let isCreator = $derived(String(game.creator) === String(user?._id));
@@ -97,13 +98,19 @@
     </ul>
   </section>
 
-  {#if game.status === 'waiting'}
-    {#if isCreator}
-      <button onclick={() => send({ type: 'start' })}>Start game</button>
-    {:else}
-      <p>Waiting for the creator to start the game.</p>
+    {#if game.status === 'waiting'}
+      {#if !seatedHere}
+        {#if form?.error}<p class="error" role="alert">{form.error}</p>{/if}
+        <form method="POST" action="?/join">
+          <button type="submit">Join this game</button>
+        </form>
+      {:else if isCreator}
+        <p>Invite players with this link: <code>{page.url.href}</code></p>
+        <button onclick={() => send({ type: 'start' })}>Start game</button>
+      {:else}
+        <p>Waiting for the creator to start the game.</p>
+      {/if}
     {/if}
-  {/if}
 
   {#if game.status === 'active'}
     <section aria-labelledby="hand-h">
