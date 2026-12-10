@@ -105,19 +105,21 @@
     </ul>
   </section>
 
-    {#if game.status === 'waiting'}
-      {#if !seatedHere}
-        {#if form?.error}<p class="error" role="alert">{form.error}</p>{/if}
-        <form method="POST" action="?/join">
-          <button type="submit">Join this game</button>
-        </form>
-      {:else if isCreator}
-        <p>Invite players with this link: <code>{page.url.href}</code></p>
+  {#if game.status === 'waiting'}
+    {#if !seatedHere}
+      {#if form?.error}<p class="error" role="alert">{form.error}</p>{/if}
+      <form method="POST" action="?/join">
+        <button type="submit">Join this game</button>
+      </form>
+    {:else}
+      <p>Invite players with this link: <code>{page.url.href}</code></p>
+      {#if isCreator}
         <button onclick={() => send({ type: 'start' })}>Start game</button>
       {:else}
         <p>Waiting for the creator to start the game.</p>
       {/if}
     {/if}
+  {/if}
 
   {#if game.status === 'active'}
     <section aria-labelledby="hand-h">
