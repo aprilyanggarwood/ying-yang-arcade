@@ -1,5 +1,7 @@
-// Base URL of the Hono API (server-only)
-export const API_URL = process.env.API_URL ?? 'http://localhost:3000';
+import { API_URL as API_URL_ENV } from '$app/env/private';
+
+// Base URL of the Hono API (server-only); required, so SvelteKit stops at startup if it's missing
+export const API_URL = API_URL_ENV;
 
 // call the API, forwarding the caller's session cookie.
 // retries once if the API is cold-starting (fetch fails / connection refused).
