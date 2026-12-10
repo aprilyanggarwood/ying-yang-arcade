@@ -16,6 +16,9 @@
     <button type="submit">Log in</button>
   </form>
 
+  <p>or</p>
+  <a class="button" href="/auth/github" data-sveltekit-reload>Log in with GitHub</a>
+
   <p>No account? <a href="/register">Register</a></p>
 </main>
 

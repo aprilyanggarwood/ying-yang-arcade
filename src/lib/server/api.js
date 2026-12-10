@@ -21,3 +21,14 @@ export async function apiFetch(path, cookies, options = {}) {
     }
   }
 }
+
+
+// copy the API's sessionId cookie onto the browser; returns false if there wasn't one
+export function forwardSessionCookie(res, cookies) {
+  const match = res.headers.get('set-cookie')?.match(/sessionId=([^;]+)/);
+  if (!match) return false;
+  cookies.set('sessionId', match[1], {
+    path: '/', httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 7,
+  });
+  return true;
+}
