@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import { live, connect, disconnect, send } from '$lib/socket.svelte.js';
-  import { isHigherBid } from '@april-cs-npm/arcade-core';
+  import { isHigherBid, countMatching } from '@april-cs-npm/arcade-core';
 
   let { data, form } = $props();
   let user = $derived(page.data.user);
@@ -158,18 +158,29 @@
         {r.challenger} challenged {r.bid.username}'s bid of {r.bid.quantity} × {r.bid.face}s.
         There were {r.actual}, counting ones. <strong>{r.loser}</strong> lost a die.
       </p>
-      <ul>
+      
+      <ul class="hands">
         {#each r.hands as h (h.username)}
+          {@const matched = countMatching([h.dice], r.bid.face)}
           <li>
-            {h.username}:
-            <span role="img" aria-label={h.dice.join(', ')}>
-              {#each h.dice as d, i (i)}<span aria-hidden="true">{FACES[d]}</span>{/each}
+            <strong class="hand-name">{h.username}</strong>
+            <span
+              class="hand-dice"
+              role="img"
+              aria-label={`${h.dice.join(', ')}. ${matched} counted.`}
+            >
+              {#each h.dice as d, i (i)}
+                <span class="die" class:counts={d === r.bid.face || d === 1} aria-hidden="true">{FACES[d]}</span>
+              {/each}
             </span>
+            <span class="hand-count">{matched} counted</span>
           </li>
         {/each}
       </ul>
+
     </section>
   {/if}
+  <p><a href="/games/liars-dice">← Back to lobby</a></p>
 </main>
 
 <style>
@@ -181,4 +192,26 @@
   .dice { font-size: 2.5rem; letter-spacing: 0.25rem; }
   .bid { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-2); }
   section { margin-top: var(--sp-3); }
+
+  .hands { list-style: none; padding: 0; display: grid; gap: var(--sp-2); }
+  .hands li {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-2);
+    padding: var(--sp-1) var(--sp-2);
+    border: 2px solid var(--olive);
+    border-radius: var(--radius);
+  }
+  .hand-name { font-size: 1.5rem; min-width: 6ch; }
+  .hand-dice { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .die {
+    font-size: clamp(2.25rem, 9vw, 3.25rem);
+    line-height: 1;
+    padding: 0.1rem 0.2rem;
+    border: 3px solid transparent;
+    border-radius: 8px;
+  }
+  .die.counts {
+    background: var(--gold);
+    border-color: var(--ink);
+  }
+  .hand-count { font-size: 1.25rem; font-weight: 700; }
 </style>

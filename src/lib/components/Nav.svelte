@@ -8,6 +8,7 @@
     { href: '/crossword', label: 'Crossword' },
     { href: '/2048',      label: '2048' },
     { href: '/games/battleship',     label: 'Battleship' },
+    { href: '/games/liars-dice',  label: "Liar's Dice" },
     { href: '/about',     label: 'About' },
     { href: '/contact',   label: 'Contact' },
   ];
@@ -21,7 +22,9 @@
         <li>
           <a
             href={link.href}
-            aria-current={page.url.pathname === link.href ? 'page' : undefined}
+                        aria-current={page.url.pathname === link.href ||
+              (link.href !== '/' && page.url.pathname.startsWith(link.href + '/'))
+                ? 'page' : undefined}
           >
             {link.label}
           </a>

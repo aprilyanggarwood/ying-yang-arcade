@@ -6,8 +6,8 @@
   <title>April's Game Parlor</title>
   <meta
     name="description"
-    content="April's Game Parlor is a small collection of hand-made browser games, including a pure HTML and CSS mini crossword and a Svelte version of 2048."
-  />
+    content="April's Game Parlor is a small collection of hand-made browser games: a pure HTML and CSS mini crossword, 2048 in Svelte, two-player Battleship, and real-time Liar's Dice."
+  /> 
 </svelte:head>
 
 <main>
@@ -130,12 +130,14 @@
         <span class="play-label">Play now &rsaquo;</span>
       </a>
 
-      <article class="cabinet locked">
-        <span class="tag soon">Coming soon</span>
+      <!-- Liar's Dice is now live: a real-time game over WebSockets -->
+      <a class="cabinet" href="/games/liars-dice">
+        <span class="tag live">Playable</span>
         <h3>Liar's Dice</h3>
         <p>A bluffing game for a whole table, played together in real
           time.</p>
-      </article>
+        <span class="play-label">Play now &rsaquo;</span>
+      </a>
     </div>
   </section>
 </main>
@@ -277,11 +279,6 @@
     background: var(--olive-deep);
     color: var(--cream);
   }
-  .tag.soon {
-    background: transparent;
-    color: var(--olive-deep);
-    border: 1px solid var(--olive-deep);
-  }
 
   a.cabinet {
     text-decoration: none;
@@ -291,11 +288,6 @@
   a.cabinet:focus-visible {
     transform: translateY(-4px);
     box-shadow: 0 8px 0 var(--olive-deep);
-  }
-
-  .cabinet.locked {
-    background: var(--paper);
-    border-style: dashed;
   }
 
   .play-label {
