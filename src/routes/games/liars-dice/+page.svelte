@@ -16,6 +16,11 @@
     return game.players.map((p) => p.username).join(', ');
   }
 
+    // a short, speakable label for a game: the last 4 characters of its id
+  function shortCode(game) {
+    return game._id.slice(-4).toUpperCase();
+  }
+
   function gameLabel(game) {
     if (game.status === 'waiting') return `waiting · ${game.players.length} of 6 seats`;
     if (game.status === 'complete') {
@@ -43,7 +48,7 @@
       <ul>
         {#each openGames as game (game._id)}
           <li>
-            <span>{names(game)} · {gameLabel(game)}</span>
+            <span><strong>Game {shortCode(game)}</strong> · {names(game)} · {gameLabel(game)}</span>
             <form method="POST" action="?/join">
               <input type="hidden" name="id" value={game._id} />
               <button class="btn" type="submit">Join</button>
@@ -62,7 +67,7 @@
       <ul>
         {#each myGames as game (game._id)}
           <li>
-            <a href="/games/liars-dice/{game._id}">{names(game)} · {gameLabel(game)}</a>
+            <a href="/games/liars-dice/{game._id}"><strong>Game {shortCode(game)}</strong> · {names(game)} · {gameLabel(game)}</a>
           </li>
         {/each}
       </ul>

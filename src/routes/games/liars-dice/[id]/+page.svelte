@@ -78,7 +78,7 @@
 </script>
 
 <main>
-  <h1>Liar's Dice</h1>
+  <h1>Liar's Dice <span class="game-code">Game {game._id.slice(-4).toUpperCase()}</span></h1>
 
   {#if live.status === 'reconnecting'}
     <p class="banner" role="status">Connection lost. Reconnecting…</p>
@@ -274,4 +274,5 @@
   }
   .die.counts { background: var(--gold); border-color: var(--ink); }
   .hand-count { font-size: 1.25rem; font-weight: 700; }
+  .game-code { display: block; font-size: 1.1rem; color: var(--ink-soft); }
 </style>

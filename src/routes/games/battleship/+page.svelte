@@ -42,9 +42,9 @@
       <p>No open games right now. Create one above.</p>
     {:else}
       <ul>
-        {#each openGames as game, i (game._id)}
+        {#each openGames as game (game._id)}
             <li>
-                Open game {i + 1}
+                <strong>Game {game._id.slice(-4).toUpperCase()}</strong> · {game.player1Name}
                 <form method="POST" action="?/join">
                 <input type="hidden" name="id" value={game._id} />
                 <button class="btn" type="submit">Join</button>
@@ -64,12 +64,13 @@
         {#each myGames as game (game._id)}
             <li>
               <a href="/games/battleship/{game._id}">
+                <strong>Game {game._id.slice(-4).toUpperCase()}</strong> ·
                 {#if game.status === 'waiting'}
-                    Waiting for an opponent
+                    waiting for an opponent
                 {:else}
                     vs {String(game.player1) === String(user._id) ? game.player2Name : game.player1Name} — {gameLabel(game)}
                 {/if}
-                </a>
+              </a>
             </li>
         {/each}
       </ul>
@@ -81,5 +82,5 @@
   .error { color: #b00020; }
   section { margin-top: var(--sp-3); }
   ul { list-style: none; padding: 0; }
-  li { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-1); }
+  li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-1); }
 </style>
