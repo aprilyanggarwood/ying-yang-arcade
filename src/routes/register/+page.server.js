@@ -1,5 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
-import { API_URL } from '$lib/server/api.js';
+import { API_URL, forwardSessionCookie } from '$lib/server/api.js';
 
 export const actions = {
   default: async ({ request, cookies }) => {
@@ -20,17 +20,8 @@ export const actions = {
       return fail(res.status, { error: body.message ?? 'Registration failed' });
     }
 
-    // the API set a session cookie in its response — forward it to the browser
-    const setCookie = res.headers.get('set-cookie');
-    if (setCookie) {
-      // parse the sessionId value out of the API's Set-Cookie header
-      const match = setCookie.match(/sessionId=([^;]+)/);
-      if (match) {
-        cookies.set('sessionId', match[1], {
-          path: '/', httpOnly: true, sameSite: 'lax', maxAge: 60 * 60 * 24 * 7,
-        });
-      }
-    }
+    // the API started a session: copy its cookie onto the browser
+    forwardSessionCookie(res, cookies);
 
     // success -> go home (now logged in)
     throw redirect(303, '/');

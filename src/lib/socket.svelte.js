@@ -1,7 +1,7 @@
 // one WebSocket for the whole app; pages read `live` and call connect/disconnect/send
 import { PUBLIC_SOCKET_URL } from '$app/env/public';
 
-const SOCKET_URL = PUBLIC_SOCKET_URL ?? 'ws://localhost:3000/ws';
+const SOCKET_URL = PUBLIC_SOCKET_URL;
 const FINAL_CODES = [4001, 4003, 4004];   // retrying won't fix these
 const MAX_DELAY = 10_000;
 

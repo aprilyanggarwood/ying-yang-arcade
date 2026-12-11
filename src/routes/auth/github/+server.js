@@ -1,11 +1,8 @@
 // GET /auth/github: start a GitHub login
-import { redirect, error } from '@sveltejs/kit';
+import { redirect } from '@sveltejs/kit';
 import { GITHUB_CLIENT_ID } from '$app/env/private';
 
 export function GET({ url, cookies }) {
-  // fail loudly if the app isn't configured, instead of sending players to a broken GitHub page
-  if (!GITHUB_CLIENT_ID) error(500, 'GITHUB_CLIENT_ID is missing from .env');
-
   // a random value GitHub will hand back, so we know this login started here
   const state = crypto.randomUUID();
   cookies.set('oauth_state', state, {

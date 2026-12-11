@@ -33,12 +33,8 @@ export const actions = {
     const body = await res.json().catch(() => ({}));
     return fail(res.status, { error: body.message ?? 'Shot failed' });
     }
-
-  // read the updated game to find out what that cell became
-  const updated = await res.json();
-  const iAmP1 = String(updated.player1) === String(/* the current user */ undefined);
-  // we actually know who fired: the shooter is the logged-in user.
-  // the shot landed on the OPPONENT's board.
-  return { ok: true, row, col };   // we'll resolve hit/miss on the page from the fresh board
+  
+  // the page reloads the game after this action and works out hit or miss from the fresh board
+  return { ok: true, row, col };
     },
 };
