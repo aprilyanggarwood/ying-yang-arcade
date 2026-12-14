@@ -1,5 +1,7 @@
 <script>
   import { page } from '$app/state';
+  import { onMount } from 'svelte';
+  import { refreshAll } from '$app/navigation';
 
   let { data, form } = $props();
   let user = $derived(page.data.user);
@@ -28,6 +30,18 @@
     }
     return game.turn === user?.username ? 'your turn' : `${game.turn}'s turn`;
   }
+
+  // the lobby isn't on the socket, so reload its list every 10 seconds,
+  // and right away whenever the player comes back to this window
+  onMount(() => {
+    const refresh = () => refreshAll();
+    const timer = setInterval(refresh, 10_000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+    };
+  });
 </script>
 
 <main>

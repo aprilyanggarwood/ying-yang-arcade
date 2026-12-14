@@ -41,7 +41,7 @@
 </script>
 
 <main>
-  <h1>Battleship</h1>
+  <h1>Battleship <span class="game-code">Game {game._id.slice(-4).toUpperCase()}</span></h1>
   {#if lastShotText}<p class="shot-result">{lastShotText}</p>{/if}
   <p class="status">{statusText}</p>
   {#if form?.error}<p class="error">{form.error}</p>{/if}
@@ -152,4 +152,6 @@ button.cell:focus-visible {
 }
 
 .shot-result { font-weight: bold; font-size: 1.1rem; }
+
+.game-code { display: block; font-size: 1.1rem; color: var(--ink-soft); }
 </style>
